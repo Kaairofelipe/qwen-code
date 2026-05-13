@@ -263,6 +263,17 @@ describe('detailed-span-attributes', () => {
       expect(span2.events).toHaveLength(0);
     });
 
+    it('falls back to unknown_tool when tool has no name', () => {
+      const config = createMockConfig();
+      const span = createMockSpan();
+      addToolSchemaAttributes(config, span, [{ description: 'no name field' }]);
+
+      expect(span.events).toHaveLength(1);
+      expect(span.events[0]!.attributes['tool_name']).toBe('unknown_tool');
+      const toolsSummary = JSON.parse(span.attrs['tools'] as string);
+      expect(toolsSummary[0].name).toBe('unknown_tool');
+    });
+
     it('no-ops on empty tools array', () => {
       const config = createMockConfig();
       const span = createMockSpan();
