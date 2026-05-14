@@ -139,20 +139,12 @@ export { sanitizeHookName } from './sanitize.js';
 export {
   startInteractionSpan,
   endInteractionSpan,
-  startLLMRequestSpan,
-  endLLMRequestSpan,
-  startToolSpan,
-  endToolSpan,
-  startToolExecutionSpan,
-  endToolExecutionSpan,
   getActiveInteractionSpan,
   clearSessionTracingForTesting,
 } from './session-tracing.js';
 export type {
   StartInteractionOptions,
   EndInteractionOptions,
-  LLMRequestMetadata,
-  ToolSpanMetadata,
 } from './session-tracing.js';
 export {
   addUserPromptAttributes,
