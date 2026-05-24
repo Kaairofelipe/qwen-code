@@ -131,7 +131,7 @@
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "ink": "^6.2.3",
-    "simple-git": "^3.28.0"
+    "simple-git": "^3.36.0"
   },
   "optionalDependencies": {
     "@lydell/node-pty": "1.2.0-beta.10",
